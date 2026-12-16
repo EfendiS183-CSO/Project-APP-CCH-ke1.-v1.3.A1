@@ -1,6 +1,14 @@
 /**
  * Social Media & Telegram AI Intake API Client
  * Berkomunikasi dengan microservice CCH-AI-ENGINE melalui Vite proxy /api/ai
+ * 
+ * 🔧 BUG FIX (Dec 16, 2026 - Mama Anita & Sayang):
+ * Fixed double /api paths causing 404 errors when switching users
+ * 
+ * Before: /api/ai/api/v1/... ❌ (double /api!)
+ * After:  /api/ai/v1/...     ✅ (correct!)
+ * 
+ * Vite proxy config rewrites /api/ai → /api, then forwards to AI-Engine :8000
  */
 
 export const socialApi = {
@@ -14,7 +22,7 @@ export const socialApi = {
     if (hasTicket !== null) params.set('has_ticket', String(hasTicket))
     params.set('limit', String(limit))
 
-    const res = await fetch(`/api/ai/api/v1/social/feed?${params.toString()}`, {
+    const res = await fetch(`/api/ai/v1/social/feed?${params.toString()}`, {
       headers: {
         'Accept': 'application/json',
       },
@@ -38,7 +46,7 @@ export const socialApi = {
     authorEmail = null,
     autoCreateTicket = true,
   }) {
-    const res = await fetch('/api/ai/api/v1/social/ingest', {
+    const res = await fetch('/api/ai/v1/social/ingest', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -65,7 +73,7 @@ export const socialApi = {
    * Mengambil status live Autonomous Agentic Scraping & Ingestion Worker
    */
   async getAgentStatus() {
-    const res = await fetch('/api/ai/api/v1/social/agent/status', {
+    const res = await fetch('/api/ai/v1/social/agent/status', {
       headers: {
         'Accept': 'application/json',
       },
@@ -83,7 +91,7 @@ export const socialApi = {
     const params = new URLSearchParams()
     if (enable !== null) params.set('enable', String(enable))
 
-    const res = await fetch(`/api/ai/api/v1/social/agent/toggle?${params.toString()}`, {
+    const res = await fetch(`/api/ai/v1/social/agent/toggle?${params.toString()}`, {
       method: 'POST',
       headers: {
         'Accept': 'application/json',
@@ -99,7 +107,7 @@ export const socialApi = {
    * Memicu 1 siklus scraping dan triase kognitif seketika (on-demand)
    */
   async triggerPollNow() {
-    const res = await fetch('/api/ai/api/v1/social/agent/poll-now', {
+    const res = await fetch('/api/ai/v1/social/agent/poll-now', {
       method: 'POST',
       headers: {
         'Accept': 'application/json',
@@ -115,7 +123,7 @@ export const socialApi = {
    * Mengambil riwayat pengiriman notifikasi follow-up otomatis ke pelanggan
    */
   async getFollowups({ limit = 50 } = {}) {
-    const res = await fetch(`/api/ai/api/v1/social/followups?limit=${limit}`, {
+    const res = await fetch(`/api/ai/v1/social/followups?limit=${limit}`, {
       headers: {
         'Accept': 'application/json',
       },
@@ -130,7 +138,7 @@ export const socialApi = {
    * Memicu pengecekan dan pengiriman follow-up mutasi status tiket seketika
    */
   async triggerFollowupCheck() {
-    const res = await fetch('/api/ai/api/v1/social/followups/trigger', {
+    const res = await fetch('/api/ai/v1/social/followups/trigger', {
       method: 'POST',
       headers: {
         'Accept': 'application/json',
@@ -146,7 +154,7 @@ export const socialApi = {
    * Status layanan 1-Way Scraping X/Twitter berbasis Apify
    */
   async getApifyStatus() {
-    const res = await fetch('/api/ai/api/v1/social/apify/status', {
+    const res = await fetch('/api/ai/v1/social/apify/status', {
       headers: { Accept: 'application/json' },
     })
     if (!res.ok) {
@@ -165,7 +173,7 @@ export const socialApi = {
     autoCreateTicket = true,
     useSandboxIfUnconfigured = true,
   } = {}) {
-    const res = await fetch('/api/ai/api/v1/social/apify/scrape-twitter', {
+    const res = await fetch('/api/ai/v1/social/apify/scrape-twitter', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -188,7 +196,7 @@ export const socialApi = {
    * Status koneksi WhatsApp 2-Way Bot Bridge (Baileys :8085)
    */
   async getWhatsAppStatus() {
-    const res = await fetch('/api/ai/api/v1/social/whatsapp/status', {
+    const res = await fetch('/api/ai/v1/social/whatsapp/status', {
       headers: { Accept: 'application/json' },
     })
     if (!res.ok) {
@@ -201,7 +209,7 @@ export const socialApi = {
    * Simulasi / Uji Pesan Masuk 2-Arah WhatsApp (langsung menerbitkan tiket CCH Sumber #14 & balasan 2-arah!)
    */
   async simulateWhatsAppIncoming({ phone, senderName, message, autoCreateTicket = true }) {
-    const res = await fetch('/api/ai/api/v1/social/whatsapp/incoming', {
+    const res = await fetch('/api/ai/v1/social/whatsapp/incoming', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
