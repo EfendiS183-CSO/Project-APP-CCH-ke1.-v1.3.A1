@@ -115,12 +115,13 @@ export default function LandingPage() {
   }
 
   const activeStepIdx = trackResult ? getStepIndex(trackResult.status_code) : 0
-  const resolvedCountDisplay =
-    publicStats?.resolved_complaints > 0
-      ? `${publicStats.resolved_complaints.toLocaleString('id-ID')}+`
-      : '50K+'
-  const resolutionRateDisplay =
-    publicStats?.resolution_rate > 0 ? `${publicStats.resolution_rate}%` : '98%'
+  // [DISABLED - Mentor Request] Disembunyikan dari halaman publik agar tidak expose KPI internal
+  // const resolvedCountDisplay =
+  //   publicStats?.resolved_complaints > 0
+  //     ? `${publicStats.resolved_complaints.toLocaleString('id-ID')}+`
+  //     : '50K+'
+  // const resolutionRateDisplay =
+  //   publicStats?.resolution_rate > 0 ? `${publicStats.resolution_rate}%` : '98%'
   const activeOfficesDisplay =
     publicStats?.active_offices > 0 ? `${publicStats.active_offices}` : '248+'
 
@@ -232,7 +233,7 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            {/* Compact Live KPI Strip */}
+            {/* [DISABLED - Mentor Request] Compact Live KPI Strip disembunyikan dari halaman publik
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-10">
               <div className="rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 p-4 text-white shadow-md shadow-blue-500/15">
                 <div className="flex items-center gap-2 mb-1.5">
@@ -266,6 +267,7 @@ export default function LandingPage() {
                 <div className="text-[11px] font-medium opacity-90">Kantor Pos Aktif</div>
               </div>
             </div>
+            */}
           </div>
 
           {/* Right Interactive Public Ticket & Resi Tracker Card */}
