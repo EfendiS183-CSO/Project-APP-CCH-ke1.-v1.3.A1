@@ -1,0 +1,398 @@
+[
+  {
+    "table": "cchdet",
+    "mode": "full",
+    "mariadb_streamed": 7,
+    "postgres_rows": 7,
+    "parity_ok": true,
+    "elapsed_sec": 0.32,
+    "ok": true
+  },
+  {
+    "table": "cchentri",
+    "mode": "full",
+    "mariadb_streamed": 7279,
+    "postgres_rows": 7279,
+    "parity_ok": true,
+    "elapsed_sec": 3.48,
+    "ok": true
+  },
+  {
+    "table": "cchentricus",
+    "mode": "subset",
+    "mariadb_streamed": 1913,
+    "postgres_rows": 1913,
+    "parity_ok": true,
+    "elapsed_sec": 0.76,
+    "ok": true
+  },
+  {
+    "table": "cchentridet",
+    "mode": "subset",
+    "mariadb_streamed": 134677,
+    "postgres_rows": 134677,
+    "parity_ok": true,
+    "elapsed_sec": 4.65,
+    "ok": true
+  },
+  {
+    "table": "cchentridok",
+    "mode": "subset",
+    "mariadb_streamed": 4415,
+    "postgres_rows": 4415,
+    "parity_ok": true,
+    "elapsed_sec": 0.68,
+    "ok": true
+  },
+  {
+    "table": "cchentrimas",
+    "mode": "subset",
+    "mariadb_streamed": 34645,
+    "postgres_rows": 34645,
+    "parity_ok": true,
+    "elapsed_sec": 4.96,
+    "ok": true
+  },
+  {
+    "table": "cchfu",
+    "mode": "subset",
+    "mariadb_streamed": 1578,
+    "postgres_rows": 1578,
+    "parity_ok": true,
+    "elapsed_sec": 0.47,
+    "ok": true
+  },
+  {
+    "table": "cchfust",
+    "mode": "full",
+    "mariadb_streamed": 30,
+    "postgres_rows": 30,
+    "parity_ok": true,
+    "elapsed_sec": 0.3,
+    "ok": true
+  },
+  {
+    "table": "cchmas",
+    "mode": "subset",
+    "mariadb_streamed": 5000,
+    "postgres_rows": 5000,
+    "parity_ok": true,
+    "elapsed_sec": 0.4,
+    "ok": true
+  },
+  {
+    "table": "cch_announcement",
+    "mode": "full",
+    "mariadb_streamed": 11,
+    "postgres_rows": 11,
+    "parity_ok": true,
+    "elapsed_sec": 0.42,
+    "ok": true
+  },
+  {
+    "table": "cch_be_document_files",
+    "mode": "full",
+    "mariadb_streamed": 5,
+    "postgres_rows": 5,
+    "parity_ok": true,
+    "elapsed_sec": 0.32,
+    "ok": true
+  },
+  {
+    "table": "cch_be_status_transition_idempotency",
+    "mode": "full",
+    "mariadb_streamed": 77,
+    "postgres_rows": 77,
+    "parity_ok": true,
+    "elapsed_sec": 0.31,
+    "ok": true
+  },
+  {
+    "table": "cch_breadcrumblinks",
+    "mode": "full",
+    "mariadb_streamed": 24,
+    "postgres_rows": 24,
+    "parity_ok": true,
+    "elapsed_sec": 0.32,
+    "ok": true
+  },
+  {
+    "table": "cch_chatbot_cache",
+    "mode": "full",
+    "mariadb_streamed": 38,
+    "postgres_rows": 38,
+    "parity_ok": true,
+    "elapsed_sec": 0.31,
+    "ok": true
+  },
+  {
+    "table": "cch_chatbot_intake_drafts",
+    "mode": "full",
+    "mariadb_streamed": 16,
+    "postgres_rows": 16,
+    "parity_ok": true,
+    "elapsed_sec": 0.43,
+    "ok": true
+  },
+  {
+    "table": "cch_chatbot_messages",
+    "mode": "full",
+    "mariadb_streamed": 70,
+    "postgres_rows": 70,
+    "parity_ok": true,
+    "elapsed_sec": 0.44,
+    "ok": true
+  },
+  {
+    "table": "cch_help",
+    "mode": "full",
+    "mariadb_streamed": 10,
+    "postgres_rows": 10,
+    "parity_ok": true,
+    "elapsed_sec": 0.42,
+    "ok": true
+  },
+  {
+    "table": "cch_help_categories",
+    "mode": "full",
+    "mariadb_streamed": 5,
+    "postgres_rows": 5,
+    "parity_ok": true,
+    "elapsed_sec": 0.44,
+    "ok": true
+  },
+  {
+    "table": "cch_jenis_dokumen",
+    "mode": "full",
+    "mariadb_streamed": 6,
+    "postgres_rows": 6,
+    "parity_ok": true,
+    "elapsed_sec": 0.32,
+    "ok": true
+  },
+  {
+    "table": "cch_jenis_layanan",
+    "mode": "full",
+    "mariadb_streamed": 41,
+    "postgres_rows": 41,
+    "parity_ok": true,
+    "elapsed_sec": 0.3,
+    "ok": true
+  },
+  {
+    "table": "cch_jenis_penanganan",
+    "mode": "full",
+    "mariadb_streamed": 5,
+    "postgres_rows": 5,
+    "parity_ok": true,
+    "elapsed_sec": 0.3,
+    "ok": true
+  },
+  {
+    "table": "cch_jenis_pengaduan",
+    "mode": "full",
+    "mariadb_streamed": 43,
+    "postgres_rows": 43,
+    "parity_ok": true,
+    "elapsed_sec": 0.3,
+    "ok": true
+  },
+  {
+    "table": "cch_kalender_libur",
+    "mode": "full",
+    "mariadb_streamed": 52,
+    "postgres_rows": 52,
+    "parity_ok": true,
+    "elapsed_sec": 0.29,
+    "ok": true
+  },
+  {
+    "table": "cch_kantor",
+    "mode": "full",
+    "mariadb_streamed": 267,
+    "postgres_rows": 267,
+    "parity_ok": true,
+    "elapsed_sec": 0.29,
+    "ok": true
+  },
+  {
+    "table": "cch_kiriman_gagal_xray",
+    "mode": "full",
+    "mariadb_streamed": 31855,
+    "postgres_rows": 31855,
+    "parity_ok": true,
+    "elapsed_sec": 2.85,
+    "ok": true
+  },
+  {
+    "table": "cch_languages",
+    "mode": "full",
+    "mariadb_streamed": 3,
+    "postgres_rows": 3,
+    "parity_ok": true,
+    "elapsed_sec": 0.34,
+    "ok": true
+  },
+  {
+    "table": "cch_settings",
+    "mode": "full",
+    "mariadb_streamed": 1,
+    "postgres_rows": 1,
+    "parity_ok": true,
+    "elapsed_sec": 0.44,
+    "ok": true
+  },
+  {
+    "table": "cch_stats_counter",
+    "mode": "full",
+    "mariadb_streamed": 22,
+    "postgres_rows": 22,
+    "parity_ok": true,
+    "elapsed_sec": 0.3,
+    "ok": true
+  },
+  {
+    "table": "cch_stats_counterlog",
+    "mode": "full",
+    "mariadb_streamed": 1,
+    "postgres_rows": 1,
+    "parity_ok": true,
+    "elapsed_sec": 0.31,
+    "ok": true
+  },
+  {
+    "table": "cch_stats_date",
+    "mode": "full",
+    "mariadb_streamed": 32,
+    "postgres_rows": 32,
+    "parity_ok": true,
+    "elapsed_sec": 0.3,
+    "ok": true
+  },
+  {
+    "table": "cch_stats_hour",
+    "mode": "full",
+    "mariadb_streamed": 137,
+    "postgres_rows": 137,
+    "parity_ok": true,
+    "elapsed_sec": 0.31,
+    "ok": true
+  },
+  {
+    "table": "cch_stats_month",
+    "mode": "full",
+    "mariadb_streamed": 3,
+    "postgres_rows": 3,
+    "parity_ok": true,
+    "elapsed_sec": 0.33,
+    "ok": true
+  },
+  {
+    "table": "cch_stats_year",
+    "mode": "full",
+    "mariadb_streamed": 1,
+    "postgres_rows": 1,
+    "parity_ok": true,
+    "elapsed_sec": 0.34,
+    "ok": true
+  },
+  {
+    "table": "cch_sumber_pengaduan",
+    "mode": "full",
+    "mariadb_streamed": 14,
+    "postgres_rows": 14,
+    "parity_ok": true,
+    "elapsed_sec": 0.43,
+    "ok": true
+  },
+  {
+    "table": "cch_timezone",
+    "mode": "full",
+    "mariadb_streamed": 456,
+    "postgres_rows": 456,
+    "parity_ok": true,
+    "elapsed_sec": 0.47,
+    "ok": true
+  },
+  {
+    "table": "cch_userlevelpermissions",
+    "mode": "full",
+    "mariadb_streamed": 1031,
+    "postgres_rows": 1031,
+    "parity_ok": true,
+    "elapsed_sec": 0.35,
+    "ok": true
+  },
+  {
+    "table": "cch_userlevels",
+    "mode": "full",
+    "mariadb_streamed": 12,
+    "postgres_rows": 12,
+    "parity_ok": true,
+    "elapsed_sec": 0.31,
+    "ok": true
+  },
+  {
+    "table": "cch_users",
+    "mode": "full",
+    "mariadb_streamed": 1528,
+    "postgres_rows": 1528,
+    "parity_ok": true,
+    "elapsed_sec": 0.61,
+    "ok": true
+  },
+  {
+    "table": "failed_jobs",
+    "mode": "full",
+    "mariadb_streamed": 0,
+    "postgres_rows": 0,
+    "parity_ok": true,
+    "elapsed_sec": 0.47,
+    "ok": true
+  },
+  {
+    "table": "get_kantor_refs",
+    "mode": "full",
+    "mariadb_streamed": 0,
+    "postgres_rows": 0,
+    "parity_ok": true,
+    "elapsed_sec": 0.42,
+    "ok": true
+  },
+  {
+    "table": "migrations",
+    "mode": "full",
+    "mariadb_streamed": 6,
+    "postgres_rows": 6,
+    "parity_ok": true,
+    "elapsed_sec": 0.46,
+    "ok": true
+  },
+  {
+    "table": "password_reset_tokens",
+    "mode": "full",
+    "mariadb_streamed": 0,
+    "postgres_rows": 0,
+    "parity_ok": true,
+    "elapsed_sec": 0.34,
+    "ok": true
+  },
+  {
+    "table": "personal_access_tokens",
+    "mode": "full",
+    "mariadb_streamed": 0,
+    "postgres_rows": 0,
+    "parity_ok": true,
+    "elapsed_sec": 0.42,
+    "ok": true
+  },
+  {
+    "table": "users",
+    "mode": "full",
+    "mariadb_streamed": 0,
+    "postgres_rows": 0,
+    "parity_ok": true,
+    "elapsed_sec": 0.55,
+    "ok": true
+  }
+]

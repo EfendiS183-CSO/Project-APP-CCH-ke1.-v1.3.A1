@@ -1,0 +1,250 @@
+{
+  "generated_at": "2026-12-11T16:36:42.156418",
+  "source_database": "cch",
+  "summary": {
+    "total_objects": 62,
+    "base_tables": 44,
+    "views": 18,
+    "total_rows": 18143263,
+    "foreign_keys_count": 0,
+    "triggers_count": 0,
+    "routines_count": 0,
+    "auto_increment_columns_count": 14,
+    "enum_set_columns_count": 24,
+    "zero_date_default_columns_count": 0,
+    "zero_date_data_anomalies_count": 0,
+    "tables_without_primary_key_count": 0
+  },
+  "data_types": {
+    "varchar": 142,
+    "datetime": 37,
+    "int": 27,
+    "enum": 24,
+    "text": 19,
+    "char": 16,
+    "timestamp": 14,
+    "bigint": 10,
+    "tinyint": 9,
+    "longtext": 4,
+    "smallint": 4,
+    "mediumtext": 3,
+    "decimal": 2,
+    "date": 2,
+    "double": 1
+  },
+  "views": [
+    "cchfual",
+    "cchfuhi",
+    "cchselesai",
+    "cchselesaidok",
+    "cchselesaimas",
+    "cch_cs_officer",
+    "cch_kelola_pengguna",
+    "cch_pengguna",
+    "cch_profil_pengguna",
+    "cch_regional",
+    "cch_status_belum_respon_kirim",
+    "cch_status_belum_respon_terima",
+    "cch_status_masih_terbuka_kirim",
+    "cch_status_masih_terbuka_terima",
+    "cch_status_sudah_respon_kirim",
+    "cch_status_sudah_respon_terima",
+    "cch_status_sudah_selesai_kirim",
+    "cch_status_sudah_selesai_terima"
+  ],
+  "auto_increment_columns": [
+    "cchentricus.ID_Pelanggan (int(11))",
+    "cch_announcement.Announcement_ID (int(10) unsigned)",
+    "cch_chatbot_intake_drafts.id (bigint(20) unsigned)",
+    "cch_chatbot_messages.id (int(11))",
+    "cch_help.Help_ID (int(11))",
+    "cch_help_categories.Category_ID (int(11))",
+    "cch_settings.Option_ID (int(10) unsigned)",
+    "cch_sumber_pengaduan.ID (int(11))",
+    "cch_timezone.ID (int(11))",
+    "failed_jobs.id (bigint(20) unsigned)",
+    "get_kantor_refs.id (bigint(20) unsigned)",
+    "migrations.id (int(10) unsigned)",
+    "personal_access_tokens.id (bigint(20) unsigned)",
+    "users.id (bigint(20) unsigned)"
+  ],
+  "enum_set_columns": [
+    "cchentri.Request_Status: enum('0','1','2')",
+    "cchentri.Already_Validated: enum('y','n')",
+    "cch_announcement.Is_Active: enum('n','y')",
+    "cch_announcement.Auto_Publish: enum('y','n')",
+    "cch_chatbot_intake_drafts.status: enum('collecting','awaiting_confirmation','creating','pending_cs','created','cancelled')",
+    "cch_jenis_dokumen.Status_Aktif: enum('y','n')",
+    "cch_jenis_layanan.Status_Aktif: enum('y','n')",
+    "cch_jenis_penanganan.Aktif: enum('y','n')",
+    "cch_jenis_pengaduan.Status_Aktif: enum('y','n')",
+    "cch_kantor.Apakah_Aktif: enum('y','n')",
+    "cch_kantor.Sebagai_Tujuan: enum('y','n')",
+    "cch_kantor.Sebagai_Tembusan: enum('y','n')",
+    "cch_languages.Default: enum('y','n')",
+    "cch_settings.Option_Default: enum('y','n')",
+    "cch_settings.Show_Announcement: enum('y','n')",
+    "cch_settings.Use_Announcement_Table: enum('n','y')",
+    "cch_settings.Maintenance_Mode: enum('n','y')",
+    "cch_settings.Auto_Normal_After_Maintenance: enum('y','n')",
+    "cch_sumber_pengaduan.Apakah_Aktif: enum('y','n')",
+    "cch_timezone.Default: enum('y','n')",
+    "cch_users.Activated: enum('n','y')",
+    "cch_users.Locked: enum('y','n')",
+    "cch_users.Current_Status: enum('login','logout')",
+    "cch_users.Display_In_CS_List: enum('y','n')"
+  ],
+  "zero_date_default_columns": [],
+  "zero_date_data_anomalies": [],
+  "tables_without_primary_key": [],
+  "triggers": [],
+  "routines": [],
+  "top_tables_by_rows": [
+    {
+      "table": "cchentridet",
+      "rows": 12706976
+    },
+    {
+      "table": "cchentrimas",
+      "rows": 3741643
+    },
+    {
+      "table": "cchmas",
+      "rows": 673870
+    },
+    {
+      "table": "cchentridok",
+      "rows": 526976
+    },
+    {
+      "table": "cchentricus",
+      "rows": 255082
+    },
+    {
+      "table": "cchfu",
+      "rows": 195628
+    },
+    {
+      "table": "cch_kiriman_gagal_xray",
+      "rows": 31855
+    },
+    {
+      "table": "cchentri",
+      "rows": 7279
+    },
+    {
+      "table": "cch_users",
+      "rows": 1528
+    },
+    {
+      "table": "cch_userlevelpermissions",
+      "rows": 1031
+    },
+    {
+      "table": "cch_timezone",
+      "rows": 456
+    },
+    {
+      "table": "cch_kantor",
+      "rows": 267
+    },
+    {
+      "table": "cch_stats_hour",
+      "rows": 137
+    },
+    {
+      "table": "cch_be_status_transition_idempotency",
+      "rows": 77
+    },
+    {
+      "table": "cch_chatbot_messages",
+      "rows": 70
+    },
+    {
+      "table": "cch_kalender_libur",
+      "rows": 52
+    },
+    {
+      "table": "cch_jenis_pengaduan",
+      "rows": 43
+    },
+    {
+      "table": "cch_jenis_layanan",
+      "rows": 41
+    },
+    {
+      "table": "cch_chatbot_cache",
+      "rows": 38
+    },
+    {
+      "table": "cch_stats_date",
+      "rows": 32
+    },
+    {
+      "table": "cchfust",
+      "rows": 30
+    },
+    {
+      "table": "cch_breadcrumblinks",
+      "rows": 24
+    },
+    {
+      "table": "cch_stats_counter",
+      "rows": 22
+    },
+    {
+      "table": "cch_chatbot_intake_drafts",
+      "rows": 16
+    },
+    {
+      "table": "cch_sumber_pengaduan",
+      "rows": 14
+    }
+  ],
+  "all_base_tables": [
+    "cchdet",
+    "cchentri",
+    "cchentricus",
+    "cchentridet",
+    "cchentridok",
+    "cchentrimas",
+    "cchfu",
+    "cchfust",
+    "cchmas",
+    "cch_announcement",
+    "cch_be_document_files",
+    "cch_be_status_transition_idempotency",
+    "cch_breadcrumblinks",
+    "cch_chatbot_cache",
+    "cch_chatbot_intake_drafts",
+    "cch_chatbot_messages",
+    "cch_help",
+    "cch_help_categories",
+    "cch_jenis_dokumen",
+    "cch_jenis_layanan",
+    "cch_jenis_penanganan",
+    "cch_jenis_pengaduan",
+    "cch_kalender_libur",
+    "cch_kantor",
+    "cch_kiriman_gagal_xray",
+    "cch_languages",
+    "cch_settings",
+    "cch_stats_counter",
+    "cch_stats_counterlog",
+    "cch_stats_date",
+    "cch_stats_hour",
+    "cch_stats_month",
+    "cch_stats_year",
+    "cch_sumber_pengaduan",
+    "cch_timezone",
+    "cch_userlevelpermissions",
+    "cch_userlevels",
+    "cch_users",
+    "failed_jobs",
+    "get_kantor_refs",
+    "migrations",
+    "password_reset_tokens",
+    "personal_access_tokens",
+    "users"
+  ]
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "table": "cchentri",
+    "mariadb_rows": 7279,
+    "postgres_rows": null,
+    "sanitized_zero_dates": 0,
+    "parity_ok": true
+  },
+  {
+    "table": "cchfust",
+    "mariadb_rows": 30,
+    "postgres_rows": null,
+    "sanitized_zero_dates": 0,
+    "parity_ok": true
+  },
+  {
+    "table": "cch_kantor",
+    "mariadb_rows": 267,
+    "postgres_rows": null,
+    "sanitized_zero_dates": 0,
+    "parity_ok": true
+  },
+  {
+    "table": "cch_settings",
+    "mariadb_rows": 1,
+    "postgres_rows": null,
+    "sanitized_zero_dates": 0,
+    "parity_ok": true
+  },
+  {
+    "table": "cch_sumber_pengaduan",
+    "mariadb_rows": 14,
+    "postgres_rows": null,
+    "sanitized_zero_dates": 0,
+    "parity_ok": true
+  },
+  {
+    "table": "cch_users",
+    "mariadb_rows": 1528,
+    "postgres_rows": null,
+    "sanitized_zero_dates": 0,
+    "parity_ok": true
+  }
+]

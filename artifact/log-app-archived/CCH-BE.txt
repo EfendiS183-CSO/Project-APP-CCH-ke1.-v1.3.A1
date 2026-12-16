@@ -1,0 +1,400 @@
+PS C:\laragon\www\cch> Get-Process | Where-Object { $_.ProcessName -like "*api*" -or $_.ProcessName -like "*node*" -or $_.ProcessName -like "*python*" } | Select-Object ProcessName, Id, CPU | Format-Table
+                                                                                                                          
+ProcessName    Id       CPU                                                                                               
+-----------    --       ---                                                                                               
+api         16608  1.796875                                                                                               
+node        17608         1
+node        25124  17.09375
+python       2068 12.109375                                                                                               
+                                                                                                                          
+                                                                                                                          
+PS C:\laragon\www\cch> try { $response = Invoke-WebRequest -Uri "http://localhost:8081/healthz" -UseBasicParsing -TimeoutSec 5; Write-Host "✅ Backend Health: OK" -ForegroundColor Green; Write-Host "Status: $($response.StatusCode)"; Write-Host "Response: $($response.Content)" } catch { Write-Host "❌ Backend Health: FAILED" -ForegroundColor Red; Write-Host "Error: $($_.Exception.Message)" }
+✅ Backend Health: OK
+Status: 200
+Response: {"service":"cch-be","status":"ok"}                                                                              
+PS C:\laragon\www\cch> try { $response = Invoke-WebRequest -Uri "http://localhost:5173" -UseBasicParsing -TimeoutSec 5; Write-Host "✅✅ Frontend: OK" -ForegroundColor Green; Write-Host "Status: $($response.StatusCode)"; Write-Host "Content Lenh: $($response.Content.Length) bytes" } catch { Write-Host "❌❌ Frontend: FAILED" -ForegroundColor Red; Write-Host "Error: $_.Exception.Message)" }
+✅ Frontend: OK
+Status: 200
+Content Length: 1752 bytes
+PS C:\laragon\www\cch> try { $response = Invoke-WebRequest -Uri "http://localhost:8000/health" -UseBasicParsing -TimeoutSec 5; Write-Host "✅ AI Engine: OK" -ForegroundColor Green; Write-Host "Status: $($response.StatusCode)"; Write-Host "Response: $($response.Content)" } catch { Write-Host "⚠️ AI Engine Health Check: $($_.Exception.Message)" -ForegroundColor Yellow; try { $response2 = Invoke-WebRequest -Uri "http://localhost:8000/" -UseBasicParsing -TimeoutSec 5; Write-Host "✅ AI Engine Root: OK" -ForegroundColor Green; Write-Host "Status: $($response2.StatusCode)" } catch { Write-Host "❌ AI Engine: Not responding" -ForegroundColor Red } }
+✅ AI Engine: OK
+Status: 200
+Response: {"service":"cch-ai-engine","status":"ok"}
+PS C:\laragon\www\cch> cd c:\laragon\www\cch\Project-APP-CCH-ke1\CCH-BE ; go get -u github.com/rs/zerolog/log
+go: downloading github.com/rs/zerolog v1.35.1
+go: downloading github.com/mattn/go-colorable v0.1.16
+go: downloading golang.org/x/sys v0.50.0
+go: golang.org/x/sys@v0.50.0 requires go >= 1.26.0 (running go 1.25.0)
+go: golang.org/x/sys@v0.50.0 requires go >= 1.26.0 (running go 1.25.0)
+PS C:\laragon\www\cch\Project-APP-CCH-ke1\CCH-BE> cd "c:\laragon\www\cch" ; cd c:\laragon\www\cch\Project-APP-CCH-ke1\CCH-BE ; go get github.com/rs/zerolog@v1.33.0
+go: downloading github.com/rs/zerolog v1.33.0
+go: added github.com/rs/zerolog v1.33.0
+PS C:\laragon\www\cch\Project-APP-CCH-ke1\CCH-BE> cd "c:\laragon\www\cch" ; New-Item -Path "c:\laragon\www\cch\Project-APP-CCH-ke1\CCH-BE\internal\platform\logger" -ItemType Directory -Force | Out-Null ; Write-Host "Directory created!"
+Directory created!
+PS C:\laragon\www\cch> cd c:\laragon\www\cch\Project-APP-CCH-ke1\CCH-BE ; go get github.com/google/uuid
+PS C:\laragon\www\cch\Project-APP-CCH-ke1\CCH-BE> cd "c:\laragon\www\cch" ; cd c:\laragon\www\cch\Project-APP-CCH-ke1\CCH-BE ; go build -o api.exe ./cmd/api 2>&1
+go : # cch.local/backend/cmd/api
+At line:1 char:78
++ ... w\cch\Project-APP-CCH-ke1\CCH-BE ; go build -o api.exe ./cmd/api 2>&1
++                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (# cch.local/backend/cmd/api:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+cmd\api\main.go:9:2: "github.com/rs/zerolog" imported and not used
+cmd\api\main.go:49:17: cannot use settings.MySQL.Port (variable of type string) as int value in argument to 
+zlog.Fatal().Err(err).Str("host", settings.MySQL.Host).Int
+cmd\api\main.go:59:16: cannot use settings.MySQL.Port (variable of type string) as int value in argument to 
+zlog.Info().Str("host", settings.MySQL.Host).Int
+PS C:\laragon\www\cch\Project-APP-CCH-ke1\CCH-BE> cd "c:\laragon\www\cch" ; cd c:\laragon\www\cch\Project-APP-CCH-ke1\CCH-BE ; go build -o api.exe ./cmd/api 2>&1
+PS C:\laragon\www\cch\Project-APP-CCH-ke1\CCH-BE> cd "c:\laragon\www\cch" ; Get-Process -Name "api" -ErrorAction SilentlyContinue | Stop-Process -Force ; Start-Sleep -Seconds 2 ; Write-Host "Old backend stopped"
+Old backend stopped
+PS C:\laragon\www\cch> cd "c:\laragon\www\cch\Project-APP-CCH-ke1\CCH-BE" ; .\api.exe
+2026-12-01T09:58:35+07:00 INF logger initialized environment=development log_level=debug
+2026-12-01T09:58:35+07:00 INF CCH Backend starting... environment=development
+2026-12-01T09:58:35+07:00 INF MySQL connection established database=cch host=127.0.0.1 port=3306
+2026/12/01 09:58:35 Document type master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 09:58:35 Handling status master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 09:58:35 Office master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 09:58:35 Follow-up status master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 09:58:35 Holiday calendar master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 09:58:35 Timezone master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 09:58:35 Languages master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 09:58:35 App settings API enabled; action permissions are revalidated from CCH
+2026/12/01 09:58:35 Call Center complaint read routes enabled; use only after coordinated legacy key rotation
+2026/12/01 09:58:35 Call Center complaint creation enabled; authenticated staff can submit new complaints
+2026/12/01 09:58:35 Call Center complaint update enabled; authenticated staff can edit existing complaints
+2026/12/01 09:58:35 Call Center status mutation enabled; legacy status Add must remain fenced
+2026/12/01 09:58:35 Call Center follow-up plan creation enabled
+2026/12/01 09:58:35 Call Center follow-up realization enabled
+2026/12/01 09:58:35 Call Center follow-up cancellation enabled
+2026/12/01 09:58:35 Call Center follow-up edit enabled
+2026/12/01 09:58:35 Call Center document metadata listing enabled; file content and storage paths are not exposed
+2026/12/01 09:58:35 Call Center document upload enabled; private storage and ClamAV are configured
+2026/12/01 09:58:35 Call Center document download enabled; private storage is configured
+2026/12/01 09:58:35 Call Center document preview enabled; verified bytes are served inline
+2026/12/01 09:58:35 Call Center document delete enabled; office-owned metadata rows are removed transactionally
+2026/12/01 09:58:35 Call Center customer profile search enabled; this exposes scoped customer PII
+2026/12/01 09:58:35 Regional office administration enabled; office code remains immutable
+2026/12/01 09:58:35 CS Officer roster/status read enabled; contact fields require cch_cs_officer ACL
+2026/12/01 09:58:35 User-level catalog read enabled; role permission masks are not exposed
+2026/12/01 09:58:35 Breadcrumb links administration enabled; nested-set columns are updated transactionally
+2026/12/01 09:58:35 Complaint type master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 09:58:35 Complaint source master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 09:58:35 Shipping service master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 09:58:35 Guest intake session issuance enabled; verify origin allowlist and edge rate limiting
+2026/12/01 09:58:35 Guest intake submission enabled; CCH technical account and ticket reconciliation are active
+2026/12/01 09:58:35 Guest intake CS review API enabled; reviewer role, office, and permissions are revalidated
+2026/12/01 09:58:35 DevAuth API enabled; development-only login/register for testing
+2026/12/01 09:58:35 Production Auth API enabled; username+password login with bcrypt verification
+2026/12/01 09:58:35 User administration API enabled; staff accounts and permissions are manageable
+2026/12/01 09:58:35 Kiriman Gagal X-Ray API enabled; 31.8k+ airport failure records manageable
+2026/12/01 09:58:35 Visitor statistics API enabled; 6 stats counter/log tables active
+2026/12/01 09:58:35 Content & Help API enabled; contextual guides and legal terms available
+2026/12/01 09:58:35 Core Global Search and Real-Time Notifications enabled; direct MariaDB powered
+2026-12-01T09:58:35+07:00 INF CCH backend server starting address=:8081 routes=15
+
+    _______ __
+   / ____(_) /_  ___  _____
+  / /_  / / __ \/ _ \/ ___/
+ / __/ / / /_/ /  __/ /
+/_/   /_/_.___/\___/_/          v3.5.0
+--------------------------------------------------
+INFO Server started on:         http://127.0.0.1:8081 (bound on host 0.0.0.0 and port 8081)
+INFO Application name:          cch-be
+INFO Total handlers:            413
+INFO Prefork:                   Disabled
+INFO PID:                       25296
+INFO Total process count:       1
+
+2026-12-01T09:59:27+07:00 INF request started correlation_id=c55d56ed-faa4-43a4-9a6c-50accf4e3512 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T09:59:27+07:00 INF request started correlation_id=2f895663-ae03-4dc2-8247-52b99e37068e ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T09:59:27+07:00 INF request completed correlation_id=2f895663-ae03-4dc2-8247-52b99e37068e duration=450.3056 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T09:59:27+07:00 INF request completed correlation_id=c55d56ed-faa4-43a4-9a6c-50accf4e3512 duration=460.1773 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:00:27+07:00 INF request started correlation_id=effa0e12-d4e4-4408-a44f-dfb029454ed8 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:00:27+07:00 INF request started correlation_id=b1414b0f-1799-44b0-b98b-e24cf18f3a1f ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:00:27+07:00 INF request completed correlation_id=effa0e12-d4e4-4408-a44f-dfb029454ed8 duration=411.6359 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:00:27+07:00 INF request completed correlation_id=b1414b0f-1799-44b0-b98b-e24cf18f3a1f duration=398.8843 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:01:27+07:00 INF request started correlation_id=714f5412-8d68-497c-a568-634192352fc5 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:01:27+07:00 INF request started correlation_id=0905e302-f5d8-4f29-bd9a-0433480c50af ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:01:27+07:00 INF request completed correlation_id=0905e302-f5d8-4f29-bd9a-0433480c50af duration=436.2535 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:01:27+07:00 INF request completed correlation_id=714f5412-8d68-497c-a568-634192352fc5 duration=489.9334 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:02:21+07:00 INF request started correlation_id=0cf1ea3d-7af1-441f-87b4-001f4a54832a ip=127.0.0.1 method=POST path=/dev/login user_agent="Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+2026-12-01T10:02:21+07:00 INF request completed correlation_id=0cf1ea3d-7af1-441f-87b4-001f4a54832a duration=13.6797 method=POST path=/dev/login status=200
+2026-12-01T10:02:27+07:00 INF request started correlation_id=acc54178-2d4c-4051-b46a-433ae63ce4e1 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:02:27+07:00 INF request started correlation_id=59168888-7e28-4718-a4d0-2ce340d13c78 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:02:27+07:00 INF request completed correlation_id=acc54178-2d4c-4051-b46a-433ae63ce4e1 duration=441.0196 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:02:27+07:00 INF request completed correlation_id=59168888-7e28-4718-a4d0-2ce340d13c78 duration=433.3444 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:03:27+07:00 INF request started correlation_id=ec392767-fa94-465f-b9ec-fed287ebff33 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:03:27+07:00 INF request started correlation_id=c78bbdc7-b076-4979-88ff-a4aa7b15e9cc ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:03:27+07:00 INF request completed correlation_id=ec392767-fa94-465f-b9ec-fed287ebff33 duration=455.2664 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:03:27+07:00 INF request completed correlation_id=c78bbdc7-b076-4979-88ff-a4aa7b15e9cc duration=442.167 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:03:32+07:00 INF request started correlation_id=719495e4-372a-4c8d-b7dd-db003a990b34 ip=127.0.0.1 method=POST path=/dev/login user_agent="Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+2026-12-01T10:03:32+07:00 WRN request completed correlation_id=719495e4-372a-4c8d-b7dd-db003a990b34 duration=3.6409 method=POST path=/dev/login status=401
+2026-12-01T10:03:55+07:00 INF request started correlation_id=1baaae62-5f0a-44fe-b4f4-2c9ae74c7411 ip=127.0.0.1 method=POST path=/dev/login user_agent="Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+2026-12-01T10:03:55+07:00 WRN request completed correlation_id=1baaae62-5f0a-44fe-b4f4-2c9ae74c7411 duration=2.8706 method=POST path=/dev/login status=401
+2026-12-01T10:04:14+07:00 INF request started correlation_id=683e3591-cb26-43dc-9f0a-92203f115d2a ip=127.0.0.1 method=GET path=/api/v1/nonexistent user_agent="Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+2026-12-01T10:04:14+07:00 ERR request failed error=Unauthorized correlation_id=683e3591-cb26-43dc-9f0a-92203f115d2a duration=0.5145 method=GET path=/api/v1/nonexistent status=200
+2026-12-01T10:04:27+07:00 INF request started correlation_id=f610cf2d-2e55-403a-89bf-fb031fa9aab5 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:04:27+07:00 INF request started correlation_id=982f67a2-be6a-4ea8-a088-4e543bee89ff ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:04:27+07:00 INF request completed correlation_id=f610cf2d-2e55-403a-89bf-fb031fa9aab5 duration=479.3483 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:04:27+07:00 INF request completed correlation_id=982f67a2-be6a-4ea8-a088-4e543bee89ff duration=477.181 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:04:29+07:00 INF request started correlation_id=dd7304dd-163a-4f17-bd37-a9d8eabc17db ip=127.0.0.1 method=GET path=/health user_agent="Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+2026-12-01T10:04:29+07:00 ERR request failed error="Not Found" correlation_id=dd7304dd-163a-4f17-bd37-a9d8eabc17db duration=0.5012 method=GET path=/health status=200
+2026-12-01T10:04:45+07:00 INF request started correlation_id=a6afd8c7-e67b-4ccf-a985-dedcd566f78e ip=127.0.0.1 method=POST path=/dev/login user_agent="Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+2026-12-01T10:04:45+07:00 WRN request completed correlation_id=a6afd8c7-e67b-4ccf-a985-dedcd566f78e duration=0.57 method=POST path=/dev/login status=400
+2026-12-01T10:05:27+07:00 INF request started correlation_id=2e6f259e-1647-44e8-97c1-5871ad289969 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:05:27+07:00 INF request started correlation_id=8c2735f3-1e28-4d71-b73a-1acfe501693f ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:05:27+07:00 INF request completed correlation_id=8c2735f3-1e28-4d71-b73a-1acfe501693f duration=448.73 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:05:27+07:00 INF request completed correlation_id=2e6f259e-1647-44e8-97c1-5871ad289969 duration=456.7751 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:06:27+07:00 INF request started correlation_id=fc6de027-138e-4e10-9125-7ae41780f0b6 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:06:27+07:00 INF request started correlation_id=02891953-b369-401d-826a-c009a8a80da4 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:06:27+07:00 INF request completed correlation_id=02891953-b369-401d-826a-c009a8a80da4 duration=461.5128 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:06:27+07:00 INF request completed correlation_id=fc6de027-138e-4e10-9125-7ae41780f0b6 duration=476.1194 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:07:27+07:00 INF request started correlation_id=5da1df0d-989b-4076-88b6-5c204f55256a ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:07:27+07:00 INF request started correlation_id=81a625cd-a1ec-4650-a136-6fa925eb97e8 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:07:27+07:00 INF request completed correlation_id=81a625cd-a1ec-4650-a136-6fa925eb97e8 duration=274.3581 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:07:27+07:00 INF request completed correlation_id=5da1df0d-989b-4076-88b6-5c204f55256a duration=277.1439 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:08:27+07:00 INF request started correlation_id=ccbc5e5c-ab37-4c89-af44-8b927b2991dc ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:08:27+07:00 INF request started correlation_id=f736b5b9-4d23-4729-bfc8-e63e381c47ff ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:08:27+07:00 INF request completed correlation_id=f736b5b9-4d23-4729-bfc8-e63e381c47ff duration=259.3795 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:08:27+07:00 INF request completed correlation_id=ccbc5e5c-ab37-4c89-af44-8b927b2991dc duration=262.5794 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:09:27+07:00 INF request started correlation_id=5001f1b1-8111-46f2-955b-346094f48edf ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:09:27+07:00 INF request started correlation_id=84c44017-77a0-4103-ab56-3db760a60544 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:09:27+07:00 INF request completed correlation_id=5001f1b1-8111-46f2-955b-346094f48edf duration=238.4671 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:09:27+07:00 INF request completed correlation_id=84c44017-77a0-4103-ab56-3db760a60544 duration=230.4479 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:10:27+07:00 INF request started correlation_id=4f319af4-5a65-4937-991d-dc4e860012d3 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:10:27+07:00 INF request started correlation_id=a56bc4ce-ac4d-4000-a05a-07072acd8dd3 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:10:27+07:00 INF request completed correlation_id=a56bc4ce-ac4d-4000-a05a-07072acd8dd3 duration=247.9235 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:10:27+07:00 INF request completed correlation_id=4f319af4-5a65-4937-991d-dc4e860012d3 duration=251.4554 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:11:27+07:00 INF request started correlation_id=cd836bef-3cba-4f6a-9db7-e0a8c4779b9d ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:11:27+07:00 INF request started correlation_id=f8c09d54-24c5-47f4-9fbc-1b5730956201 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:11:27+07:00 INF request completed correlation_id=cd836bef-3cba-4f6a-9db7-e0a8c4779b9d duration=267.1084 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:11:27+07:00 INF request completed correlation_id=f8c09d54-24c5-47f4-9fbc-1b5730956201 duration=265.9504 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:12:27+07:00 INF request started correlation_id=dae8d477-e1b8-4c25-a44b-3b7f8d3229a3 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:12:27+07:00 INF request started correlation_id=f44b348e-726e-475f-bf60-7908c5431b84 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:12:27+07:00 INF request completed correlation_id=dae8d477-e1b8-4c25-a44b-3b7f8d3229a3 duration=252.0848 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:12:27+07:00 INF request completed correlation_id=f44b348e-726e-475f-bf60-7908c5431b84 duration=246.8238 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:13:27+07:00 INF request started correlation_id=f22fdea9-3e01-439e-a0a5-19741b7f20a7 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:13:27+07:00 INF request started correlation_id=6c85beee-31d0-44b4-a7c8-22a94ea0c1c0 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:13:27+07:00 INF request completed correlation_id=6c85beee-31d0-44b4-a7c8-22a94ea0c1c0 duration=203.2747 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:13:27+07:00 INF request completed correlation_id=f22fdea9-3e01-439e-a0a5-19741b7f20a7 duration=207.1893 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:13:57+07:00 INF request started correlation_id=c0e318a9-e69c-400c-9bc8-40a5d2e7ac30 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:13:57+07:00 INF request completed correlation_id=c0e318a9-e69c-400c-9bc8-40a5d2e7ac30 duration=47.8214 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:14:09+07:00 INF request started correlation_id=39feeaf9-0589-4db6-99bf-c989a7f90422 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:14:09+07:00 INF request completed correlation_id=39feeaf9-0589-4db6-99bf-c989a7f90422 duration=40.6056 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:14:27+07:00 INF request started correlation_id=5d253f04-84e1-41e3-8f54-616f7eced09a ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:14:27+07:00 INF request completed correlation_id=5d253f04-84e1-41e3-8f54-616f7eced09a duration=214.5436 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:14:39+07:00 INF request started correlation_id=9bf6d2c9-eac7-41f2-b657-04e31b0496ac ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:14:39+07:00 INF request completed correlation_id=9bf6d2c9-eac7-41f2-b657-04e31b0496ac duration=44.4688 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:15:27+07:00 INF request started correlation_id=b1451651-a1d6-4a39-b168-d2d8e8a071ec ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:15:27+07:00 INF request started correlation_id=117c4451-1ed0-4e8a-9930-25578bf0eb5c ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:15:27+07:00 INF request completed correlation_id=117c4451-1ed0-4e8a-9930-25578bf0eb5c duration=266.275 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:15:27+07:00 INF request completed correlation_id=b1451651-a1d6-4a39-b168-d2d8e8a071ec duration=270.6137 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:16:27+07:00 INF request started correlation_id=68f18f14-f07c-4cdc-b828-cf60dc7b7d52 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:16:27+07:00 INF request started correlation_id=dfaf12c0-83f0-466c-bbbc-0472f7c2c031 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:16:27+07:00 INF request completed correlation_id=dfaf12c0-83f0-466c-bbbc-0472f7c2c031 duration=276.8696 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:16:27+07:00 INF request completed correlation_id=68f18f14-f07c-4cdc-b828-cf60dc7b7d52 duration=279.6749 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:17:27+07:00 INF request started correlation_id=ffa6e1c3-dd55-4ec5-90f0-ccb42fdaef6b ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:17:27+07:00 INF request started correlation_id=ddcc29fd-d57f-4ab0-85b4-b9523da26373 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:17:27+07:00 INF request completed correlation_id=ddcc29fd-d57f-4ab0-85b4-b9523da26373 duration=289.3123 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:17:27+07:00 INF request completed correlation_id=ffa6e1c3-dd55-4ec5-90f0-ccb42fdaef6b duration=291.3972 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:18:27+07:00 INF request started correlation_id=a8bcc8a1-30bc-4baa-8c24-11cd42c8f8a9 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:18:27+07:00 INF request started correlation_id=3b6139db-a29b-409c-b43e-3dd21717fff9 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:18:27+07:00 INF request completed correlation_id=a8bcc8a1-30bc-4baa-8c24-11cd42c8f8a9 duration=251.0663 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:18:27+07:00 INF request completed correlation_id=3b6139db-a29b-409c-b43e-3dd21717fff9 duration=246.6213 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:19:27+07:00 INF request started correlation_id=6630ad25-bd22-4968-bb3e-a903f57e6ddf ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:19:27+07:00 INF request started correlation_id=738b2c9a-1255-46a1-8ef0-064fcbff332f ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:19:27+07:00 INF request completed correlation_id=6630ad25-bd22-4968-bb3e-a903f57e6ddf duration=222.8554 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:19:27+07:00 INF request completed correlation_id=738b2c9a-1255-46a1-8ef0-064fcbff332f duration=219.1884 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:20:27+07:00 INF request started correlation_id=566bc8f3-5834-4e1b-befb-affcbefc5053 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:20:27+07:00 INF request started correlation_id=5af06771-1288-433b-a3a5-f897f2745fea ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:20:27+07:00 INF request completed correlation_id=5af06771-1288-433b-a3a5-f897f2745fea duration=336.6262 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:20:27+07:00 INF request completed correlation_id=566bc8f3-5834-4e1b-befb-affcbefc5053 duration=338.8019 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:21:27+07:00 INF request started correlation_id=f94b3a11-0ce2-43ef-9cde-bde7467486b7 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:21:27+07:00 INF request started correlation_id=95d2bac2-9a01-4465-adb1-94a20c16d712 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:21:27+07:00 INF request completed correlation_id=95d2bac2-9a01-4465-adb1-94a20c16d712 duration=255.9089 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:21:27+07:00 INF request completed correlation_id=f94b3a11-0ce2-43ef-9cde-bde7467486b7 duration=263.1156 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:22:27+07:00 INF request started correlation_id=f937fa7d-167c-4883-ae26-9601e0c6c28c ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:22:27+07:00 INF request started correlation_id=e3797e19-bb63-427e-a3c4-8f7a4d5794ee ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:22:27+07:00 INF request completed correlation_id=e3797e19-bb63-427e-a3c4-8f7a4d5794ee duration=235.6194 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:22:27+07:00 INF request completed correlation_id=f937fa7d-167c-4883-ae26-9601e0c6c28c duration=238.189 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:23:27+07:00 INF request started correlation_id=1c74c4ef-28e6-4b33-8762-d40eedec5ace ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:23:27+07:00 INF request started correlation_id=58755f52-7747-41e9-988d-04265cf31af0 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:23:27+07:00 INF request completed correlation_id=58755f52-7747-41e9-988d-04265cf31af0 duration=199.1903 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:23:27+07:00 INF request completed correlation_id=1c74c4ef-28e6-4b33-8762-d40eedec5ace duration=202.7328 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:24:27+07:00 INF request started correlation_id=868ab1e7-f013-411c-8e26-a02da139c8a2 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:24:27+07:00 INF request started correlation_id=1dece99d-490f-4e18-ba4c-f2336bfcd2dc ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:24:27+07:00 INF request completed correlation_id=868ab1e7-f013-411c-8e26-a02da139c8a2 duration=208.507 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:24:27+07:00 INF request completed correlation_id=1dece99d-490f-4e18-ba4c-f2336bfcd2dc duration=205.893 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:25:27+07:00 INF request started correlation_id=604f2390-f6ab-4370-b9a8-b308ae448a3f ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:25:27+07:00 INF request started correlation_id=253029bb-4f78-4d84-af4a-712ac766da73 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:25:27+07:00 INF request completed correlation_id=604f2390-f6ab-4370-b9a8-b308ae448a3f duration=208.7488 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:25:27+07:00 INF request completed correlation_id=253029bb-4f78-4d84-af4a-712ac766da73 duration=205.8208 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:26:27+07:00 INF request started correlation_id=f115cf30-6fe0-478a-8dc3-76dff7b8f905 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:26:27+07:00 INF request started correlation_id=7a86d3f5-e7f0-48d0-9df6-985e68068582 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:26:27+07:00 INF request completed correlation_id=f115cf30-6fe0-478a-8dc3-76dff7b8f905 duration=203.7954 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:26:27+07:00 INF request completed correlation_id=7a86d3f5-e7f0-48d0-9df6-985e68068582 duration=195.2792 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:27:27+07:00 INF request started correlation_id=a21d99f1-eb62-4c03-8780-b7ac6c886fdc ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:27:27+07:00 INF request started correlation_id=7683e600-e3ea-4e3f-a45b-72f6dd62a65e ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:27:27+07:00 INF request completed correlation_id=a21d99f1-eb62-4c03-8780-b7ac6c886fdc duration=209.9057 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:27:27+07:00 INF request completed correlation_id=7683e600-e3ea-4e3f-a45b-72f6dd62a65e duration=206.0297 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:28:27+07:00 INF request started correlation_id=75ee4451-8e9e-4e1d-8e70-efb4ba0c9333 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:28:27+07:00 INF request started correlation_id=7cfb43bb-bc29-4fdf-ad74-fee041219a65 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:28:27+07:00 INF request completed correlation_id=75ee4451-8e9e-4e1d-8e70-efb4ba0c9333 duration=199.2529 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:28:27+07:00 INF request completed correlation_id=7cfb43bb-bc29-4fdf-ad74-fee041219a65 duration=197.1561 method=GET path=/api/v1/core/notifications status=200
+PS C:\laragon\www\cch\Project-APP-CCH-ke1\CCH-BE> .\api.exe
+2026-12-01T10:28:38+07:00 INF logger initialized environment=development log_level=debug
+2026-12-01T10:28:38+07:00 INF CCH Backend starting... environment=development
+2026-12-01T10:28:38+07:00 INF MySQL connection established database=cch host=127.0.0.1 port=3306
+2026/12/01 10:28:38 Document type master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:28:38 Handling status master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:28:38 Office master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:28:38 Follow-up status master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:28:38 Holiday calendar master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:28:38 Timezone master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:28:38 Languages master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:28:38 App settings API enabled; action permissions are revalidated from CCH
+2026/12/01 10:28:38 Call Center complaint read routes enabled; use only after coordinated legacy key rotation
+2026/12/01 10:28:38 Call Center complaint creation enabled; authenticated staff can submit new complaints
+2026/12/01 10:28:38 Call Center complaint update enabled; authenticated staff can edit existing complaints
+2026/12/01 10:28:38 Call Center status mutation enabled; legacy status Add must remain fenced
+2026/12/01 10:28:38 Call Center follow-up plan creation enabled
+2026/12/01 10:28:38 Call Center follow-up realization enabled
+2026/12/01 10:28:38 Call Center follow-up cancellation enabled
+2026/12/01 10:28:38 Call Center follow-up edit enabled
+2026/12/01 10:28:38 Call Center document metadata listing enabled; file content and storage paths are not exposed
+2026/12/01 10:28:38 Call Center document upload enabled; private storage and ClamAV are configured
+2026/12/01 10:28:38 Call Center document download enabled; private storage is configured
+2026/12/01 10:28:38 Call Center document preview enabled; verified bytes are served inline
+2026/12/01 10:28:38 Call Center document delete enabled; office-owned metadata rows are removed transactionally
+2026/12/01 10:28:38 Call Center customer profile search enabled; this exposes scoped customer PII
+2026/12/01 10:28:38 Regional office administration enabled; office code remains immutable
+2026/12/01 10:28:38 CS Officer roster/status read enabled; contact fields require cch_cs_officer ACL
+2026/12/01 10:28:38 User-level catalog read enabled; role permission masks are not exposed
+2026/12/01 10:28:38 Breadcrumb links administration enabled; nested-set columns are updated transactionally
+2026/12/01 10:28:38 Complaint type master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:28:38 Complaint source master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:28:38 Shipping service master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:28:38 Guest intake session issuance enabled; verify origin allowlist and edge rate limiting
+2026/12/01 10:28:38 Guest intake submission enabled; CCH technical account and ticket reconciliation are active
+2026/12/01 10:28:38 Guest intake CS review API enabled; reviewer role, office, and permissions are revalidated
+2026/12/01 10:28:38 DevAuth API enabled; development-only login/register for testing
+2026/12/01 10:28:38 Production Auth API enabled; username+password login with bcrypt verification
+2026/12/01 10:28:38 User administration API enabled; staff accounts and permissions are manageable
+2026/12/01 10:28:38 Kiriman Gagal X-Ray API enabled; 31.8k+ airport failure records manageable
+2026/12/01 10:28:38 Visitor statistics API enabled; 6 stats counter/log tables active
+2026/12/01 10:28:38 Content & Help API enabled; contextual guides and legal terms available
+2026/12/01 10:28:38 Core Global Search and Real-Time Notifications enabled; direct MariaDB powered
+2026-12-01T10:28:38+07:00 INF CCH backend server starting address=:8081 routes=15
+
+    _______ __
+   / ____(_) /_  ___  _____
+  / /_  / / __ \/ _ \/ ___/
+ / __/ / / /_/ /  __/ /
+/_/   /_/_.___/\___/_/          v3.5.0
+--------------------------------------------------
+INFO Server started on:         http://127.0.0.1:8081 (bound on host 0.0.0.0 and port 8081)
+INFO Application name:          cch-be
+INFO Total handlers:            413
+INFO Prefork:                   Disabled
+INFO PID:                       840
+INFO Total process count:       1
+
+2026-12-01T10:28:58+07:00 INF request started correlation_id=9299a790-720d-4a3a-aeca-540551e742f8 ip=127.0.0.1 method=POST path=/dev/login user_agent="Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+2026-12-01T10:28:58+07:00 WRN request client error (4xx) correlation_id=9299a790-720d-4a3a-aeca-540551e742f8 duration=4.0514 method=POST path=/dev/login status=401
+2026-12-01T10:29:14+07:00 INF request started correlation_id=3ba8e1eb-3a2e-45e2-81d4-0d3f835645c5 ip=127.0.0.1 method=POST path=/dev/login user_agent="Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+2026-12-01T10:29:14+07:00 WRN request client error (4xx) correlation_id=3ba8e1eb-3a2e-45e2-81d4-0d3f835645c5 duration=0.7166 method=POST path=/dev/login status=400
+2026-12-01T10:29:27+07:00 INF request started correlation_id=50106807-7ce8-4a53-8728-29c600f7c415 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:29:27+07:00 INF request started correlation_id=81e03cd3-f310-4fb0-8bb5-950d50c293cf ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:29:27+07:00 INF request completed correlation_id=50106807-7ce8-4a53-8728-29c600f7c415 duration=441.5414 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:29:27+07:00 INF request completed correlation_id=81e03cd3-f310-4fb0-8bb5-950d50c293cf duration=431.6868 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:29:30+07:00 INF request started correlation_id=422cfe99-ca27-4039-b377-f9c6151149cb ip=127.0.0.1 method=GET path=/api/v1/nonexistent user_agent="Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+2026-12-01T10:29:30+07:00 ERR request failed error=Unauthorized correlation_id=422cfe99-ca27-4039-b377-f9c6151149cb duration=0.6684 method=GET path=/api/v1/nonexistent status=200
+2026-12-01T10:30:27+07:00 INF request started correlation_id=7939d85c-15cc-4d3f-8bbb-995a9508be66 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:30:27+07:00 INF request started correlation_id=33b2dcf4-e2bb-4da5-8da9-56e956d75832 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:30:27+07:00 INF request completed correlation_id=33b2dcf4-e2bb-4da5-8da9-56e956d75832 duration=359.0813 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:30:27+07:00 INF request completed correlation_id=7939d85c-15cc-4d3f-8bbb-995a9508be66 duration=394.5488 method=GET path=/api/v1/core/notifications status=200
+PS C:\laragon\www\cch\Project-APP-CCH-ke1\CCH-BE> .\api.exe
+2026-12-01T10:31:13+07:00 INF logger initialized environment=development log_level=debug
+2026-12-01T10:31:13+07:00 INF CCH Backend starting... environment=development
+2026-12-01T10:31:13+07:00 INF MySQL connection established database=cch host=127.0.0.1 port=3306
+2026/12/01 10:31:13 Document type master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:31:13 Handling status master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:31:13 Office master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:31:13 Follow-up status master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:31:13 Holiday calendar master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:31:13 Timezone master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:31:13 Languages master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:31:13 App settings API enabled; action permissions are revalidated from CCH
+2026/12/01 10:31:13 Call Center complaint read routes enabled; use only after coordinated legacy key rotation
+2026/12/01 10:31:13 Call Center complaint creation enabled; authenticated staff can submit new complaints
+2026/12/01 10:31:13 Call Center complaint update enabled; authenticated staff can edit existing complaints
+2026/12/01 10:31:13 Call Center status mutation enabled; legacy status Add must remain fenced
+2026/12/01 10:31:13 Call Center follow-up plan creation enabled
+2026/12/01 10:31:13 Call Center follow-up realization enabled
+2026/12/01 10:31:13 Call Center follow-up cancellation enabled
+2026/12/01 10:31:13 Call Center follow-up edit enabled
+2026/12/01 10:31:13 Call Center document metadata listing enabled; file content and storage paths are not exposed
+2026/12/01 10:31:13 Call Center document upload enabled; private storage and ClamAV are configured
+2026/12/01 10:31:13 Call Center document download enabled; private storage is configured
+2026/12/01 10:31:13 Call Center document preview enabled; verified bytes are served inline
+2026/12/01 10:31:13 Call Center document delete enabled; office-owned metadata rows are removed transactionally
+2026/12/01 10:31:13 Call Center customer profile search enabled; this exposes scoped customer PII
+2026/12/01 10:31:13 Regional office administration enabled; office code remains immutable
+2026/12/01 10:31:13 CS Officer roster/status read enabled; contact fields require cch_cs_officer ACL
+2026/12/01 10:31:13 User-level catalog read enabled; role permission masks are not exposed
+2026/12/01 10:31:13 Breadcrumb links administration enabled; nested-set columns are updated transactionally
+2026/12/01 10:31:13 Complaint type master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:31:13 Complaint source master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:31:13 Shipping service master CRUD enabled; action permissions are revalidated from CCH
+2026/12/01 10:31:13 Guest intake session issuance enabled; verify origin allowlist and edge rate limiting
+2026/12/01 10:31:13 Guest intake submission enabled; CCH technical account and ticket reconciliation are active
+2026/12/01 10:31:13 Guest intake CS review API enabled; reviewer role, office, and permissions are revalidated
+2026/12/01 10:31:13 DevAuth API enabled; development-only login/register for testing
+2026/12/01 10:31:13 Production Auth API enabled; username+password login with bcrypt verification
+2026/12/01 10:31:13 User administration API enabled; staff accounts and permissions are manageable
+2026/12/01 10:31:13 Kiriman Gagal X-Ray API enabled; 31.8k+ airport failure records manageable
+2026/12/01 10:31:13 Visitor statistics API enabled; 6 stats counter/log tables active
+2026/12/01 10:31:13 Content & Help API enabled; contextual guides and legal terms available
+2026/12/01 10:31:13 Core Global Search and Real-Time Notifications enabled; direct MariaDB powered
+2026-12-01T10:31:13+07:00 INF CCH backend server starting address=:8081 routes=15
+
+    _______ __
+   / ____(_) /_  ___  _____
+  / /_  / / __ \/ _ \/ ___/
+ / __/ / / /_/ /  __/ /
+/_/   /_/_.___/\___/_/          v3.5.0
+--------------------------------------------------
+INFO Server started on:         http://127.0.0.1:8081 (bound on host 0.0.0.0 and port 8081)
+INFO Application name:          cch-be
+INFO Total handlers:            413
+INFO Prefork:                   Disabled
+INFO PID:                       8900
+INFO Total process count:       1
+
+2026-12-01T10:31:27+07:00 INF request started correlation_id=dfa6f1ab-35b0-4e21-8b68-8930620cbea1 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:31:27+07:00 INF request started correlation_id=ba404b0b-4bb8-4697-9173-4aa7435c14c2 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:31:27+07:00 INF request completed correlation_id=dfa6f1ab-35b0-4e21-8b68-8930620cbea1 duration=426.5949 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:31:27+07:00 INF request completed correlation_id=ba404b0b-4bb8-4697-9173-4aa7435c14c2 duration=413.1758 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:31:44+07:00 INF request started correlation_id=bdc87995-346e-458e-8772-dc9746461cad ip=127.0.0.1 method=GET path=/api/v1/nonexistent user_agent="Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+2026-12-01T10:31:44+07:00 ERR request failed error=Unauthorized correlation_id=bdc87995-346e-458e-8772-dc9746461cad duration=1.4437 method=GET path=/api/v1/nonexistent status=401
+2026-12-01T10:32:27+07:00 INF request started correlation_id=1f798d96-3a84-4aec-9d6e-2d41d6694b80 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:32:27+07:00 INF request started correlation_id=a5900c42-87e3-47ed-a12d-ca2b092c8963 ip=127.0.0.1 method=GET path=/api/v1/core/notifications user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-12-01T10:32:27+07:00 INF request completed correlation_id=1f798d96-3a84-4aec-9d6e-2d41d6694b80 duration=450.5693 method=GET path=/api/v1/core/notifications status=200
+2026-12-01T10:32:27+07:00 INF request completed correlation_id=a5900c42-87e3-47ed-a12d-ca2b092c8963 duration=435.1031 method=GET path=/api/v1/core/notifications status=200
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

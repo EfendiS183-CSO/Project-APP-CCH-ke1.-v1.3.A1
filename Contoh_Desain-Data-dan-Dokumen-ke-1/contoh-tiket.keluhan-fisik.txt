@@ -1,0 +1,47 @@
+Contoh Format Tiket Fisik CCH (Ukuran A5 / Kertas Struk)
+
+==================================================
+          [LOGO / NAMA PERUSAHAAN]
+    Alamat Singkat | Telp / WA CS: 0812-XXXX-XXXX
+==================================================
+TIKET PENANGANAN KELUHAN (CCH)
+No. Tiket   : #CCH-20261211-0042
+Tanggal/Jam : 11 Des 2026, 16:05 WIB
+Sumber      : Walk-in / Instagram / WhatsApp
+Petugas CS  : Budi Santoso
+--------------------------------------------------
+DATA PELANGGAN
+Nama        : Andi Pratama
+No. HP/Akun : 0857-XXXX-XXXX (@andipratama)
+No. Order   : INV/2026/12/0098 (Jika ada)
+--------------------------------------------------
+DETAIL KELUHAN
+Kategori    : [ ] Produk Rusak   [X] Pengiriman
+              [ ] Pelayanan      [ ] Lainnya: _____
+Prioritas   : [ ] Rendah  [X] Sedang  [ ] Tinggi/Urgent
+
+Deskripsi Keluhan:
+Paket sudah status terkirim di sistem sejak kemarin, 
+tapi barang belum diterima oleh pelanggan maupun 
+pihak keamanan rumah.
+
+Lampiran    : [X] Foto  [ ] Video  [ ] Struk Asli
+--------------------------------------------------
+TINDAK LANJUT & PENYELESAIAN (Diisi Tim Terkait)
+Divisi Tujuan : Logistik & Ekspedisi
+Estimasi Selesai: 13 Des 2026
+
+Catatan Penanganan:
+..................................................
+..................................................
+
+Status Akhir: [ ] Selesai   [ ] Eskalasi   [ ] Batal
+--------------------------------------------------
+Tanda Tangan CS,              Tanda Tangan Pelanggan,
+
+
+(  Budi Santoso  )            (   Andi Pratama   )
+==================================================
+*Simpan tiket ini sebagai bukti laporan yang sah.
+*Cek status tiket via WA/Web dengan No. Tiket di atas.
+==================================================
